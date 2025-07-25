@@ -46,7 +46,7 @@ const projects = [
 
 export default function ProjectsPage() {
 	return (
-		<main className="min-h-screen bg-black text-white py-12 sm:py-16 px-2 sm:px-6 font-sans overflow-x-hidden">
+		<main id="work" className="min-h-screen bg-black text-white py-12 sm:py-16 px-2 sm:px-6 font-sans overflow-x-hidden">
 			<h1 className="text-4xl md:text-5xl font-extrabold text-center mb-4">
 				Featured{" "}
 				<span className="text-transparent bg-gradient-to-r from-purple-500 via-pink-500 to-blue-500 bg-clip-text">

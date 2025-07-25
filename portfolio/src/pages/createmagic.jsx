@@ -3,7 +3,7 @@ import { FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function CreateMagicPage() {
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
+    <div id="contact" className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
       {/* Floating particles with motion */}
       <div className="absolute inset-0 z-0">
         {[...Array(30)].map((_, i) => (

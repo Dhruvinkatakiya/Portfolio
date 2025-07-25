@@ -2,7 +2,7 @@ import React from "react";
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden font-sans">
+    <main id="about" className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden font-sans">
       {/* Floating particles */}
       <div className="absolute inset-0 z-0">
         {[...Array(32)].map((_, i) => (

@@ -29,6 +29,7 @@ const cardVariants = {
 export default function HeroSection() {
   return (
     <motion.section
+      id="home"
       variants={containerVariants}
       initial="hidden"
       animate="visible"

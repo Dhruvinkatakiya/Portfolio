@@ -42,12 +42,14 @@ export default function Navbar() {
         >
           <div className="flex items-center w-full">
             {/* Profile initials */}
-            <div
-              className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-extrabold text-xl mr-4 sm:mr-10 shadow-lg"
-              aria-label="Profile Initials"
+            <a
+              href="#home"
+              onClick={handleNavClick}
+              className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-extrabold text-xl mr-4 sm:mr-10 shadow-lg transition-transform duration-200 hover:scale-110"
+              aria-label="Go to Home"
             >
               DK
-            </div>
+            </a>
 
             {/* Desktop Nav links */}
             <nav className="hidden sm:flex gap-4 sm:gap-10 text-white font-medium text-base tracking-tight">

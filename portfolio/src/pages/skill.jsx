@@ -83,7 +83,7 @@ function ProgressBar({ value, color }) {
 
 export default function SkillPage() {
   return (
-    <main className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
+    <main id="skills" className="scroll-mt-24 min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
      
       {/* Floating particles */}
       <div className="absolute inset-0 z-0">
