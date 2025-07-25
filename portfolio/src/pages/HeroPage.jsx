@@ -32,7 +32,7 @@ export default function HeroSection() {
       variants={containerVariants}
       initial="hidden"
       animate="visible"
-      className="min-h-screen w-full bg-black text-white px-6 py-44 mt-[-120px] flex justify-center items-start relative overflow-hidden"
+      className="min-h-screen w-full bg-black text-white px-2 sm:px-6 py-32 sm:py-44 mt-[-80px] sm:mt-[-120px] flex justify-center items-start relative overflow-x-hidden overflow-y-visible"
     >
       {/* Animated floating particles */}
       <div className="absolute inset-0 z-0 pointer-events-none overflow-hidden">
@@ -51,7 +51,7 @@ export default function HeroSection() {
         ))}
       </div>
 
-      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-3 gap-8 z-10">
+      <div className="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-8 z-10">
         <motion.div
           variants={cardVariants}
           className="lg:col-span-2 flex flex-col justify-center bg-gradient-to-br from-gray-900/80 to-black/80 p-10 rounded-3xl shadow-lg border border-gray-800 backdrop-blur-md"

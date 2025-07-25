@@ -3,7 +3,7 @@ import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function Footer() {
   return (
-    <footer className="w-full px-6 py-8 bg-black text-white relative overflow-hidden border-t border-gray-800">
+    <footer className="w-full px-2 sm:px-6 py-8 bg-black text-white relative overflow-x-hidden border-t border-gray-800">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
         {/* Left - Name & Role */}
         <div className="flex items-center gap-4">

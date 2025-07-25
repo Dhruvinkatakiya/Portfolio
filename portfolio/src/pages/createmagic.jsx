@@ -3,7 +3,7 @@ import { FaLinkedin, FaEnvelope } from "react-icons/fa";
 
 export default function CreateMagicPage() {
   return (
-    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden font-sans">
+    <div className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
       {/* Floating particles with motion */}
       <div className="absolute inset-0 z-0">
         {[...Array(30)].map((_, i) => (
@@ -22,7 +22,7 @@ export default function CreateMagicPage() {
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 flex flex-col items-center w-full animate-fade-in-up">
+      <div className="relative z-10 flex flex-col items-center w-full px-2 sm:px-0 animate-fade-in-up">
         {/* Title */}
         <h1 className="text-[56px] font-extrabold text-white text-center mb-4 leading-none tracking-tight">
           Let's Create{" "}
@@ -35,8 +35,8 @@ export default function CreateMagicPage() {
         </p>
 
         {/* Contact Cards */}
-        <div className="mx-auto w-[800px] max-w-full bg-gradient-to-br from-gray-900/80 to-black/80 rounded-2xl shadow-2xl p-0 border border-gray-800 backdrop-blur-md flex flex-col items-center mb-8 transition-all duration-300 animate-fade-in">
-          <div className="flex w-full justify-center items-center py-10 px-8 gap-0 flex-wrap">
+        <div className="mx-auto w-full max-w-2xl sm:max-w-3xl bg-gradient-to-br from-gray-900/80 to-black/80 rounded-2xl shadow-2xl p-0 border border-gray-800 backdrop-blur-md flex flex-col items-center mb-8 transition-all duration-300 animate-fade-in">
+          <div className="flex w-full justify-center items-center py-10 px-2 sm:px-8 gap-0 flex-wrap">
             {[
               {
                 title: "Email Me",
@@ -98,7 +98,7 @@ export default function CreateMagicPage() {
         </div>
 
         {/* Stats */}
-        <div className="flex gap-12 text-center text-white mb-2 justify-center animate-fade-in-up">
+        <div className="flex flex-wrap gap-6 sm:gap-12 text-center text-white mb-2 justify-center animate-fade-in-up">
           {[
             ["50+", "Projects Delivered"],
             ["100%", "Client Satisfaction"],

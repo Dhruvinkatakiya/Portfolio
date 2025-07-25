@@ -19,9 +19,9 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="bg-black sticky top-0 z-50 w-full bg-transparent flex flex-col items-center">
-      <nav className="w-full flex justify-center pt-5">
-        <div className="flex items-center bg-gray-900/80 rounded-full px-10 py-2 shadow-2xl border border-gray-700 backdrop-blur-lg max-w-2xl w-full">
+    <header className="bg-black sticky top-0 z-50 w-full bg-transparent flex flex-col items-center overflow-x-hidden">
+      <nav className="w-full flex justify-center pt-5 px-2 sm:px-0">
+        <div className="flex items-center bg-gray-900/80 rounded-full px-4 sm:px-10 py-2 shadow-2xl border border-gray-700 backdrop-blur-lg max-w-2xl w-full">
           {/* Profile initials */}
           <div
             className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-extrabold text-xl mr-10 shadow-lg"
@@ -31,7 +31,7 @@ export default function Navbar() {
           </div>
 
           {/* Nav links */}
-          <nav className="flex gap-10 text-white font-medium text-base tracking-tight">
+          <nav className="flex gap-4 sm:gap-10 text-white font-medium text-base tracking-tight">
             <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
             <a href="#work" className="hover:text-cyan-400 transition-colors">Work</a>
             <a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a>

@@ -83,7 +83,7 @@ function ProgressBar({ value, color }) {
 
 export default function SkillPage() {
   return (
-    <main className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-hidden font-sans">
+    <main className="min-h-screen bg-black flex flex-col items-center justify-center relative overflow-x-hidden font-sans">
      
       {/* Floating particles */}
       <div className="absolute inset-0 z-0">
@@ -102,7 +102,7 @@ export default function SkillPage() {
         ))}
       </div>
       {/* Main Content */}
-      <section className="relative z-10 flex flex-col items-center w-full px-2">
+      <section className="relative z-10 flex flex-col items-center w-full px-2 sm:px-6 box-border">
         {/* Title */}
         <h1 className="text-[44px] font-extrabold text-white text-center mb-2 leading-none tracking-tight drop-shadow-lg">
           Skills <span className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-gradient">& Expertise</span>
@@ -111,7 +111,7 @@ export default function SkillPage() {
           A comprehensive toolkit of modern technologies and methodologies
         </p>
         {/* Skill Cards */}
-        <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-start mb-10">
+        <div className="flex flex-col md:flex-row gap-6 w-full max-w-6xl justify-center items-start mb-10">
           {/* Frontend */}
           <div className="bg-gradient-to-br from-gray-900/95 to-cyan-900/80 rounded-2xl shadow-2xl border border-gray-800 backdrop-blur-xl max-w-sm w-full flex flex-col p-6 transition-all duration-300 hover:shadow-[0_0_32px_0_rgba(6,182,212,0.18)] hover:-translate-y-1"
             style={{ boxShadow: "0 4px 32px 0 rgba(34,211,238,0.08) inset" }}>
@@ -228,7 +228,7 @@ export default function SkillPage() {
         <h2 className="text-2xl font-extrabold text-white text-center mb-6 leading-none tracking-tight drop-shadow-lg">
           Certifications <span className="bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent animate-gradient">& Awards</span>
         </h2>
-        <div className="flex flex-col md:flex-row gap-6 w-full justify-center items-start mb-8">
+        <div className="flex flex-col md:flex-row gap-6 w-full max-w-4xl justify-center items-start mb-8">
           {certifications.map((cert, idx) => (
             <div
               key={cert.title}
