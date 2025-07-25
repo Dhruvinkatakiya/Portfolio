@@ -27,7 +27,7 @@ export default function Navbar() {
     <header className="bg-black sticky top-0 z-50 w-full flex flex-col items-center overflow-x-hidden">
       <nav className="w-full flex flex-col items-center pt-5 px-2 sm:px-0 transition-all duration-300">
         <div
-          className={`flex flex-col items-center bg-gray-900/80 rounded-2xl px-4 sm:px-10 py-2 shadow-2xl border-b-1 border-gray-700 backdrop-blur-lg max-w-2xl w-full relative transition-all duration-300 ${
+          className={`flex flex-col items-center bg-gray-900/80 rounded-3xl px-4 sm:px-10 py-2 shadow-2xl border-b-0 border-gray-700 backdrop-blur-lg max-w-2xl w-full relative transition-all duration-300 ${
             menuOpen
               ? "border-b-4 border-cyan-400"
               : "border-b border-gray-700"
