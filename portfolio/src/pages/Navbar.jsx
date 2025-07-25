@@ -25,8 +25,10 @@ export default function Navbar() {
 
   return (
     <header className="bg-black sticky top-0 z-50 w-full flex flex-col items-center overflow-x-hidden">
-      <nav className="w-full flex justify-center pt-5 px-2 sm:px-0">
-        <div className="flex items-center bg-gray-900/80 rounded-full px-4 sm:px-10 py-2 shadow-2xl border border-gray-700 backdrop-blur-lg max-w-2xl w-full relative">
+      <nav className="w-full flex flex-col items-center pt-5 px-2 sm:px-0 transition-all duration-300">
+        <div
+          className={`flex items-center bg-gray-900/80 rounded-full px-4 sm:px-10 py-2 shadow-2xl border border-gray-700 backdrop-blur-lg max-w-2xl w-full relative transition-all duration-300`}
+        >
           {/* Profile initials */}
           <div
             className="flex items-center justify-center w-10 h-10 rounded-full bg-gradient-to-r from-cyan-400 to-purple-500 text-white font-extrabold text-xl mr-4 sm:mr-10 shadow-lg"
@@ -37,16 +39,24 @@ export default function Navbar() {
 
           {/* Desktop Nav links */}
           <nav className="hidden sm:flex gap-4 sm:gap-10 text-white font-medium text-base tracking-tight">
-            <a href="#about" className="hover:text-cyan-400 transition-colors">About</a>
-            <a href="#work" className="hover:text-cyan-400 transition-colors">Work</a>
-            <a href="#skills" className="hover:text-cyan-400 transition-colors">Skills</a>
-            <a href="#contact" className="hover:text-cyan-400 transition-colors">Contact</a>
+            {["about", "work", "skills", "contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item}`}
+                className="relative px-2 py-1 transition-all duration-200 hover:text-cyan-400 group"
+              >
+                <span className="transition-colors duration-200">
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </span>
+                <span className="absolute left-0 -bottom-1 w-0 h-0.5 bg-cyan-400 transition-all duration-300 group-hover:w-full"></span>
+              </a>
+            ))}
           </nav>
 
           {/* Hamburger for mobile */}
           <button
-            className="sm:hidden ml-auto text-white text-2xl focus:outline-none"
-            onClick={() => setMenuOpen(!menuOpen)}
+            className="sm:hidden ml-auto text-white text-2xl focus:outline-none transition-transform duration-200 hover:scale-110 hover:text-cyan-400"
+            onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle navigation menu"
           >
             {menuOpen ? <FaTimes /> : <FaBars />}
@@ -59,50 +69,35 @@ export default function Navbar() {
             <span className="text-xs text-green-400 font-medium">Online</span>
           </div>
         </div>
-        {/* Mobile Nav Dropdown */}
+
+        {/* Mobile Nav links (expanding inside navbar) */}
         <div
-          className={`sm:hidden fixed left-0 right-0 top-[70px] z-40 transition-all duration-300 ease-in-out ${
+          className={`w-full sm:hidden overflow-hidden transition-all duration-400 ease-in-out bg-gray-900/80 rounded-b-2xl shadow-xl border-t border-cyan-900 backdrop-blur-lg ${
             menuOpen
-              ? "opacity-100 translate-y-0 pointer-events-auto"
-              : "opacity-0 -translate-y-10 pointer-events-none"
+              ? "max-h-96 py-2 mt-2 opacity-100"
+              : "max-h-0 py-0 mt-0 opacity-0"
           }`}
+          style={{
+            transitionProperty: "max-height, opacity, padding, margin",
+          }}
         >
-          <div className="mx-2 rounded-2xl bg-black/80 backdrop-blur-lg shadow-2xl border border-gray-800 flex flex-col items-center py-6 gap-2 animate-fade-in">
-            <a
-              href="#about"
-              className="w-full text-center py-3 text-lg font-semibold text-white rounded-xl transition-all duration-200 hover:bg-cyan-500/20 hover:scale-105 hover:text-cyan-400"
-              style={{ letterSpacing: "0.02em" }}
-              onClick={handleNavClick}
-            >
-              About
-            </a>
-            <a
-              href="#work"
-              className="w-full text-center py-3 text-lg font-semibold text-white rounded-xl transition-all duration-200 hover:bg-cyan-500/20 hover:scale-105 hover:text-cyan-400"
-              style={{ letterSpacing: "0.02em" }}
-              onClick={handleNavClick}
-            >
-              Work
-            </a>
-            <a
-              href="#skills"
-              className="w-full text-center py-3 text-lg font-semibold text-white rounded-xl transition-all duration-200 hover:bg-cyan-500/20 hover:scale-105 hover:text-cyan-400"
-              style={{ letterSpacing: "0.02em" }}
-              onClick={handleNavClick}
-            >
-              Skills
-            </a>
-            <a
-              href="#contact"
-              className="w-full text-center py-3 text-lg font-semibold text-white rounded-xl transition-all duration-200 hover:bg-cyan-500/20 hover:scale-105 hover:text-cyan-400"
-              style={{ letterSpacing: "0.02em" }}
-              onClick={handleNavClick}
-            >
-              Contact
-            </a>
+          <div className="flex flex-col items-center gap-1">
+            {["about", "work", "skills", "contact"].map((item) => (
+              <a
+                key={item}
+                href={`#${item}`}
+                className="w-full text-center py-3 text-base font-semibold text-white rounded-xl transition-all duration-200 hover:bg-cyan-500/20 hover:scale-105 hover:text-cyan-400 group"
+                style={{ letterSpacing: "0.02em" }}
+                onClick={handleNavClick}
+              >
+                <span className="inline-block transition-all duration-200 group-hover:tracking-widest group-hover:text-cyan-400">
+                  {item.charAt(0).toUpperCase() + item.slice(1)}
+                </span>
+                <span className="block mx-auto mt-1 h-0.5 w-0 bg-cyan-400 rounded-full transition-all duration-300 group-hover:w-2/3"></span>
+              </a>
+            ))}
           </div>
         </div>
-        {/* End Mobile Nav Dropdown */}
       </nav>
     </header>
   );
