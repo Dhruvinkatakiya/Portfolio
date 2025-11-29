@@ -10,27 +10,40 @@ import flixTexImg from "../assets/Flextix.png";
 import dheeraCircuitsImg from "../assets/Dheera.png";
 import coffeeBarImg from "../assets/coffee_bar.png";
 import homeDecorImg from "../assets/Homedecore.png";
+import shareNotesImg from "../assets/ShareNotes.png";
+import gitInsightImg from "../assets/Gitinsights.png";
 
 // 📦 Project data
 const projects = [
   {
-    title: "Smart Parents App",
+    title: "Share Notes",
     description:
-      "A Flutter-based college management app with real-time student tracking and secure multi-role access for students, faculty, and parents.",
+      "A modern AI-powered note-taking web application with rich-text editor, enabling users to create, organize, and analyze notes with improved productivity. Features real-time grammar checking, multilingual translation, content summarization, and AES-256 encryption for offline security.",
+    tags: ["React", "TailwindCSS", "Groq AI", "Llama 3.3 70B", "CryptoJS", "LocalStorage"],
+    github: "https://github.com/Dhruvinkatakiya/share-notes",
+    demo: "https://share-notes.dhruvinkatakiya.me",
+    image: shareNotesImg,
+    featured: true,
+  },
+  {
+    title: "GitInsight - GitHub Link Extractor",
+    description:
+      "A powerful web application that extracts and analyzes GitHub profiles from resumes, providing detailed developer insights and analytics. Features PDF upload, smart GitHub link extraction, repository statistics, contribution tracking, language breakdown, and comprehensive developer portfolio visualization.",
+    tags: ["Next.js 16", "TailwindCSS v4", "Framer Motion", "PDF.js", "TypeScript", "GitHub API"],
+    github: "https://github.com/Dhruvinkatakiya/gitinsight",
+    demo: "https://gitinsight.dhruvinkatakiya.me",
+    image: gitInsightImg,
+    featured: true,
+  },
+  {
+    title: "Smart Parents App",
+    description: `Developed a full-featured College Life Cycle Management App to streamline interactions between students, faculty, parents, and administrators. The app includes role-based login/signup, enabling each user type to access tailored features such as notices, schedules, results, and attendance tracking. It also integrates real-time student location tracking for parents, enhancing safety and transparency. The solution delivers an efficient, centralized platform for managing day-to-day college activities.`,
     tags: ["Flutter", "Dart", "Firebase", "Google Maps"],
     github: "https://github.com/Dhruvinkatakiya/smart_parents.git",
     demo: "https://github.com/Dhruvinkatakiya/smart_parents.git",
     image: smartParentsImg,
   },
-  {
-    title: "Flix-tex E-Commerce",
-    description:
-      "FlixTex is an innovative clothing site that offers a diverse range of clothing collections for men and women.",
-    tags: ["React", "TailwindCSS", "Node.js", "MySQL"],
-    github: "https://github.com/Dhruvinkatakiya/FlixTex.git",
-    demo: "https://github.com/Dhruvinkatakiya/FlixTex.git",
-    image: flixTexImg,
-  },
+ 
   {
     title: "Dheera Circuits Website",
     description:
@@ -38,6 +51,15 @@ const projects = [
     tags: ["React.js", "SCSS", "Google Sheets API", "AWS"],
     demo: "https://dheeracircuits.com/",
     image: dheeraCircuitsImg,
+  },
+   {
+    title: "Flix-tex E-Commerce",
+    description:
+      "FlixTex is an innovative clothing site that offers a diverse range of clothing collections for men and women.",
+    tags: ["React", "TailwindCSS", "Node.js", "MySQL"],
+    github: "https://github.com/Dhruvinkatakiya/FlixTex.git",
+    demo: "https://github.com/Dhruvinkatakiya/FlixTex.git",
+    image: flixTexImg,
   },
   {
     title: "Coffee Bar Management System",
@@ -97,6 +119,33 @@ export default function ProjectsPage() {
   const [isDragging, setIsDragging] = useState(false);
   const [startX, setStartX] = useState(0);
   const [scrollLeft, setScrollLeft] = useState(0);
+  const [filter, setFilter] = useState('All');
+  const [canScrollLeft, setCanScrollLeft] = useState(false);
+  const [canScrollRight, setCanScrollRight] = useState(true);
+
+  // Get unique categories
+  const categories = [];
+
+  // Filter projects based on selected category
+  const filteredProjects = filter === 'All' ? projects : projects.filter(project => project.category === filter);
+
+  // Check scroll position
+  const checkScroll = () => {
+    if (scrollRef.current) {
+      const { scrollLeft, scrollWidth, clientWidth } = scrollRef.current;
+      setCanScrollLeft(scrollLeft > 10);
+      setCanScrollRight(scrollLeft < scrollWidth - clientWidth - 10);
+    }
+  };
+
+  React.useEffect(() => {
+    checkScroll();
+    const el = scrollRef.current;
+    if (el) {
+      el.addEventListener('scroll', checkScroll);
+      return () => el.removeEventListener('scroll', checkScroll);
+    }
+  }, [filteredProjects]);
 
   const scroll = (dir) => {
     if (scrollRef.current) {
@@ -136,23 +185,41 @@ export default function ProjectsPage() {
           Projects
         </span>
       </h1>
-      <p className="text-center text-gray-300 mb-12 max-w-2xl mx-auto">
+      <p className="text-center text-gray-300 mb-8 max-w-2xl mx-auto">
         A showcase of my recent work and creative solutions
       </p>
 
+      {/* Filter Buttons */}
+      <div className="flex flex-wrap justify-center gap-3 mb-12">
+        {categories.map((category) => (
+          <button
+            key={category}
+            onClick={() => setFilter(category)}
+            className={`px-6 py-2 rounded-full font-semibold text-sm transition-all duration-300 ${
+              filter === category
+                ? 'bg-gradient-to-r from-purple-500 to-blue-500 text-white shadow-lg shadow-purple-500/25'
+                : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 hover:text-white border border-gray-600'
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </div>
+
       {/* Carousel */}
-      <div className="relative w-full max-w-7xl mx-auto">
-        {/* Left Arrow */}
+      <div className="relative w-full max-w-7xl mx-auto px-0 sm:px-4">
+        {/* Left Arrow - always visible */}
         <button
           onClick={() => scroll("left")}
-          className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-lg border border-white/20 text-white rounded-full p-3 shadow-lg z-20 hover:scale-110 transition"
+          disabled={!canScrollLeft}
+          className={`flex absolute left-2 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-lg border border-white/30 text-white rounded-full p-3 shadow-lg z-20 hover:scale-110 hover:bg-white/30 transition ${canScrollLeft ? '' : 'opacity-40 cursor-not-allowed'} sm:left-0`}
         >
           <MdKeyboardArrowLeft size={28} />
         </button>
 
         {/* Gradient overlay edges */}
-        <div className="absolute left-0 top-0 bottom-0 w-12 bg-gradient-to-r from-black to-transparent pointer-events-none z-10 hidden sm:block" />
-        <div className="absolute right-0 top-0 bottom-0 w-12 bg-gradient-to-l from-black to-transparent pointer-events-none z-10 hidden sm:block" />
+        <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-black via-black/50 to-transparent pointer-events-none z-10 hidden sm:block" />
+        <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-black via-black/50 to-transparent pointer-events-none z-10 hidden sm:block" />
 
         {/* Scroll Container */}
         <div
@@ -161,40 +228,53 @@ export default function ProjectsPage() {
           onMouseLeave={handleMouseLeave}
           onMouseUp={handleMouseUp}
           onMouseMove={handleMouseMove}
-          className="flex space-x-4 sm:space-x-6 pb-6 px-6 snap-x snap-mandatory overflow-x-auto sm:overflow-x-hidden scroll-smooth cursor-grab active:cursor-grabbing"
+          className="flex space-x-4 sm:space-x-6 pb-6 px-2 sm:px-6 snap-x snap-mandatory overflow-x-auto scroll-smooth cursor-grab active:cursor-grabbing"
         >
-          {projects.map((project, idx) => (
-            <div
+          {filteredProjects.map((project, idx) => (
+            <motion.div
               key={idx}
-              className="snap-start min-w-[90vw] max-w-[95vw] sm:min-w-[360px] sm:max-w-[380px] bg-gray-900/80 text-white rounded-xl shadow-2xl overflow-hidden flex-shrink-0 border border-gray-800 backdrop-blur-xl hover:scale-105 hover:shadow-purple-500/20 transition-all duration-300"
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: idx * 0.1 }}
+              className="snap-start min-w-[90vw] max-w-[95vw] sm:min-w-[340px] sm:max-w-[360px] bg-gradient-to-b from-gray-900/90 to-gray-800/90 text-white rounded-2xl shadow-2xl overflow-hidden flex-shrink-0 border border-gray-700/50 backdrop-blur-xl hover:scale-[1.02] hover:border-purple-500/50 hover:shadow-purple-500/20 transition-all duration-300 group"
             >
-              <div className="p-6">
+              <div className="relative">
                 <img
                   src={project.image}
                   alt={`${project.title} screenshot`}
-                  className="h-44 w-full object-cover rounded-xl mb-4 border border-gray-700"
+                  className="h-40 sm:h-48 w-full object-cover"
                 />
-                <h2 className="text-xl font-bold mb-2">{project.title}</h2>
-                <p className="text-gray-300 text-sm mb-4">
+                <div className="absolute inset-0 bg-gradient-to-t from-gray-900 via-transparent to-transparent opacity-60" />
+              </div>
+              <div className="p-4 sm:p-6">
+                <h2 className="text-lg sm:text-2xl font-bold mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-purple-400 group-hover:to-blue-400 transition-all">
+                  {project.title}
+                </h2>
+                <p className="text-gray-400 text-xs sm:text-sm mb-4 line-clamp-3">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  {project.tags.map((tag, i) => (
+                <div className="flex flex-wrap gap-2 mb-4 sm:mb-5">
+                  {project.tags.slice(0, 4).map((tag, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 text-sm font-semibold rounded-full bg-gray-800 text-white border border-gray-700"
+                      className="px-2 py-1 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-semibold rounded-full bg-gray-700/50 text-gray-300 border border-gray-600/50 hover:border-purple-500/50 transition"
                     >
                       {tag}
                     </span>
                   ))}
+                  {project.tags.length > 4 && (
+                    <span className="px-2 py-1 sm:px-3 sm:py-1 text-[10px] sm:text-xs font-semibold rounded-full bg-gray-700/50 text-gray-300 border border-gray-600/50">
+                      +{project.tags.length - 4}
+                    </span>
+                  )}
                 </div>
-                <div className="flex gap-4">
+                <div className="flex gap-2 sm:gap-3">
                   {project.github && (
                     <a
                       href={project.github}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 px-4 py-2 bg-white text-black font-semibold rounded-lg flex items-center justify-center gap-2 hover:bg-gray-200 transition"
+                      className="flex-1 px-2 py-2 sm:px-4 sm:py-2.5 bg-white/10 backdrop-blur text-white font-semibold rounded-lg flex items-center justify-center gap-1 sm:gap-2 border border-white/20 hover:bg-white/20 hover:border-white/40 transition"
                     >
                       <FaCode /> Code
                     </a>
@@ -203,20 +283,21 @@ export default function ProjectsPage() {
                     href={project.demo}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 px-4 py-2 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold rounded-lg flex items-center justify-center gap-2 hover:opacity-90 transition"
+                    className="flex-1 px-2 py-2 sm:px-4 sm:py-2.5 bg-gradient-to-r from-purple-500 to-blue-500 text-white font-semibold rounded-lg flex items-center justify-center gap-1 sm:gap-2 hover:shadow-lg hover:shadow-purple-500/40 hover:scale-105 transition-all"
                   >
                     <FaExternalLinkAlt /> Live Demo
                   </a>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
-        {/* Right Arrow */}
+        {/* Right Arrow - always visible */}
         <button
           onClick={() => scroll("right")}
-          className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 bg-white/10 backdrop-blur-lg border border-white/20 text-white rounded-full p-3 shadow-lg z-20 hover:scale-110 transition"
+          disabled={!canScrollRight}
+          className={`flex absolute right-2 top-1/2 -translate-y-1/2 bg-white/20 backdrop-blur-lg border border-white/30 text-white rounded-full p-3 shadow-lg z-20 hover:scale-110 hover:bg-white/30 transition ${canScrollRight ? '' : 'opacity-40 cursor-not-allowed'} sm:right-0`}
         >
           <MdKeyboardArrowRight size={28} />
         </button>

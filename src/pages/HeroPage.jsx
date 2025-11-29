@@ -176,7 +176,7 @@ export default function HeroSection() {
             {/* Full-Stack Projects */}
             <div className="flex flex-col items-center justify-center gap-2">
               <FaCode className="text-cyan-400 text-3xl mb-1 drop-shadow" />
-              <span className="text-3xl font-extrabold text-white">15+</span>
+              <span className="text-3xl font-extrabold text-white">17+</span>
               <p className="text-gray-400 text-xs tracking-wider uppercase">Industry Level Projects</p>
             </div>
 
